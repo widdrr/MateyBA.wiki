@@ -1,5 +1,3 @@
-# Epics and Stories
-
 ### Game World Exploration:
    * As a player, I want to freely move around the world.
    * As a player, I want a map that shows my location and places I explored.
