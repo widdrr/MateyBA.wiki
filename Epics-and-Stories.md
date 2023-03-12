@@ -30,7 +30,7 @@
    * As a player, I want to look at 2D retro graphics.
    * As a player, I want to see animations for movement and events.
 ### Interface:
-   * As a player, I want to navigate a main menu.
+   * As a player, I want to see a title screen.
    * As a player, I want to open my inventory and manage my items.
 ### Sound:
    * As a player, I want to listen to background music.
