@@ -2,7 +2,7 @@
    * As a player, I want to freely move around the world.
    * As a player, I want a map that shows my location and places I explored.
    * As a player, I want to unlock previously inaccessible regions as I progress.
-   * As a player, I want to continue from certain locations after I die.
+   * As a player, I want to save my progress and continue from certain locations after I die or quit.
 ### Combat System:
    * As a player, I want to fight enemies found around the map. 
    * As a player, I want to be able to use two weapons at once.
@@ -32,6 +32,7 @@
    * As a player, I want to see animations for movement and events.
 ### Interface:
    * As a player, I want to see a title screen.
+   * As a player, I want to navigate a main menu and change options.
    * As a player, I want to open my inventory and manage my items.
 ### Sound:
    * As a player, I want to listen to background music.
