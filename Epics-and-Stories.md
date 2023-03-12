@@ -2,6 +2,7 @@
    * As a player, I want to freely move around the world.
    * As a player, I want a map that shows my location and places I explored.
    * As a player, I want to unlock previously inaccessible regions as I progress.
+   * As a player, I want to continue from certain locations after I die.
 ### Combat System:
    * As a player, I want to fight enemies found around the map. 
    * As a player, I want to be able to use two weapons at once.
