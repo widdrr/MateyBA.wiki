@@ -32,6 +32,7 @@
    * As a player, I want to see animations for movement and events.
 ### Interface:
    * As a player, I want to see a title screen.
+   * As a player, I want to have a head up display (HUD) showcasing important information.
    * As a player, I want to navigate a main menu and change options.
    * As a player, I want to open my inventory and manage my items.
 ### Sound:
