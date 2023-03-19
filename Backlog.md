@@ -31,6 +31,7 @@
 | Sound | As a player, I want to hear sound effects produced by in game actions. | [Sound Effects](https://github.com/widdrr/MateyBA/issues/9) |
 | Sound | As a player, I want to listen to background music. | [Music](https://github.com/widdrr/MateyBA/issues/8) |
 
+# Stories grouped by Epic
 
 ### Game World Exploration:
    * As a player, I want to freely move around the world.
