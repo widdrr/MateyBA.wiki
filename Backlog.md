@@ -4,6 +4,7 @@
 |------|-------|-------|
 | Exploration | As a player, I want to freely move around the world. | [Movement](https://github.com/widdrr/MateyBA/issues/6) |
 | Graphics | As a player, I want to look at 2D retro graphics. | [Sprites and Tiles](https://github.com/widdrr/MateyBA/issues/13) |
+| Graphics | As a player, I want to see animations for movement and events. | [Animations](https://github.com/widdrr/MateyBA/issues/12) |
 | Combat | As a player, I want to experience a variety of different enemies. | [Enemies](https://github.com/widdrr/MateyBA/issues/19) |
 | Interface | As a player, I want to have a head up display (HUD) showcasing important information. | [HUD](https://github.com/widdrr/MateyBA/issues/40) |
 | Combat | As a player, I want to fight enemies found around the map. | [Combat Mechanics](https://github.com/widdrr/MateyBA/issues/33) |
