@@ -8,7 +8,7 @@
 | Combat | As a player, I want to experience a variety of different enemies. | [Enemies](https://github.com/widdrr/MateyBA/issues/19) |
 | Interface | As a player, I want to have a head up display (HUD) showcasing important information. | [HUD](https://github.com/widdrr/MateyBA/issues/40) |
 | Combat | As a player, I want to fight enemies found around the map. | [Combat Mechanics](https://github.com/widdrr/MateyBA/issues/33) |
-| Exploration | As a player, I want different terrain to walk on. | [Blocker Tiles](https://github.com/widdrr/MateyBA/issues/42) |
+| Exploration | As a player, I want different types of terrain to walk on. | [Blocker Tiles](https://github.com/widdrr/MateyBA/issues/42) |
 | Bosses | As a player, I want to fight strong special enemies called bosses. | [Bosses](https://github.com/widdrr/MateyBA/issues/17) |
 | Combat | As a player, I want to be able to use two weapons at once. | [Two Weapon Slots](https://github.com/widdrr/MateyBA/issues/29) |
 | Items | As a player, I want to equip items in two different slots. | [Equipable Items](https://github.com/widdrr/MateyBA/issues/24) |
@@ -45,7 +45,7 @@
 
 ### Game World Exploration:
    * As a player, I want to freely move around the world.
-   * As a player, I want different terrain to walk on.
+   * As a player, I want different types of terrain to walk on.
    * As a player, I want a map that shows my location and places I explored.
    * As a player, I want to unlock previously inaccessible regions as I progress.
    * As a player, I want to save my progress and continue from certain locations after I die or quit.
