@@ -7,6 +7,8 @@ There are 3 abstract methods that any extending class is required to implement:
 * AttackSequence() starts the enemy's attack
 * IdleBehaviour() implements what the enemy should do when not attacking (such as moving around, chasing, sleeping)
 
+All other methods provided by Generic Enemy are declared as virtual and provide a default implementation while allowing overwriting.
+
 The Enemy Loop:
 
 ![Enemy Loop](https://drive.google.com/uc?export=view&id=1msZrFl6oDubFa6zgNZBwkaZfFB68X0KG)
