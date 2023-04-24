@@ -23,6 +23,12 @@ Voting passed with 4 For and 1 Abstain.
 * [Tiberiu](https://github.com/tiberiusss26)
 ----
 # Design
-WIP
+* Decoupled components communicating through a Message/Event/Signal System.
+* Message System ideas:
+  * "Direct calls" through public methods
+  * Unity UI's Message System
+  * Unity Events
+  * Custom Signal System
+
 
 
