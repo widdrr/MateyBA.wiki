@@ -24,6 +24,11 @@ Voting passed with 4 For and 1 Abstain.
 ----
 # Design
 * Decoupled components communicating through a Message/Event/Signal System.
+  * KnockbackHandler
+  * HealthManager
+  * InvulnerabilityHandler
+  * CollisionDetector
+  * ...
 * Message System ideas:
   * "Direct calls" through public methods
   * Unity UI's Message System
