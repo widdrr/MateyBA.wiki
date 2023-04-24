@@ -12,7 +12,7 @@
 ## Initial voting for the proposal(✓/X):
 * Andrei ✓
 * Petrica ✓
-* Robert 
+* Robert ✓
 * Tiberiu ✓
 * Matey
 
