@@ -16,3 +16,5 @@
 * Tiberiu ✓
 * Matey
 
+Voting passed with 5 For and 1 Abstain 
+
