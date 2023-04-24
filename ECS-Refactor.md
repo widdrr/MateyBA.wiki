@@ -11,7 +11,7 @@
 (24 APR 2023)
 ## Initial voting for the proposal(✓/X):
 * Andrei ✓
-* Petrica
+* Petrica ✓
 * Robert 
 * Tiberiu ✓
 * Matey
