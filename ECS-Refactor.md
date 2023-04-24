@@ -10,11 +10,19 @@
 -------
 (24 APR 2023)
 ## Initial voting for the proposal(✓/X):
-* Andrei ✓
-* Petrica ✓
-* Robert ✓
-* Tiberiu ✓
-* Matey
+* [Andrei](https://github.com/widdrr) ✓
+* [Petrica](https://github.com/Petrica81) ✓
+* [Robert](https://github.com/RobertKeanu) ✓
+* [Tiberiu](https://github.com/tiberiusss26) ✓
+* [Matey](https://github.com/Denj1X)
 
-Voting passed with 4 For and 1 Abstain 
+Voting passed with 4 For and 1 Abstain.
+----
+### Assignees:
+* [Andrei](https://github.com/widdrr)
+* [Tiberiu](https://github.com/tiberiusss26)
+----
+# Design
+WIP
+
 
