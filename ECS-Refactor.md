@@ -27,8 +27,7 @@ Voting passed with 4 For and 1 Abstain.
 * Message System ideas:
   * "Direct calls" through public methods
   * Unity UI's Message System
-  * Unity Events
-  * Custom Signal System
+  * Custom Signal System using UnityEvent
 
 
 
