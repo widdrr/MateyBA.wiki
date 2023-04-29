@@ -168,13 +168,16 @@ public class PlayerController : MonoBehaviour
 ### Answer(Multiple combined answers since prompt was too big):
 To refactor the PlayerController script into multiple components, we can identify the different responsibilities that the script is currently handling:
 
-Movement and animation of the player
-Player's health management
-Player's attacking behavior
-Player's knockback behavior
+* Movement and animation of the player
+* Player's health management
+* Player's attacking behavior
+* Player's knockback behavior
+
 We can extract each of these responsibilities into separate components. Here's an example implementation:
 
 PlayerMovement Component
+
+
 This component is responsible for handling the player's movement and animation.
 
 ```c#
@@ -242,6 +245,8 @@ public class PlayerMovement : MonoBehaviour
 }
 ```
 PlayerHealth Component
+
+
 This component is responsible for managing the player's health.
 
 ```c#
@@ -279,6 +284,8 @@ public class PlayerHealth : MonoBehaviour
 }
 ```
 PlayerAttack Component
+
+
 This component is responsible for handling the player's attacking behavior.
 
 ```c#
