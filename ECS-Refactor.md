@@ -178,6 +178,7 @@ Refactor it into the following components:
   * PlayerController - Controls and Animation
   * HealthManager - Taking damage properly
   * KnockbackManager - Taking knockback properly
+
 The components should not communicate to each other.
 
 
@@ -197,3 +198,169 @@ public class OnHitPayload
     public Vector3 position;
 }
 ```
+### Answer(Combined from multiple answers due to exceeding max token count):
+Here's a possible refactored implementation of the given Unity script into three separate components, each implementing the IOnHitSubscriber interface:
+
+```c#
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour, IOnHitSubscriber
+{
+    public float speed;
+
+    private Animator animator;
+    private PlayerState currentState;
+    private Rigidbody2D playerRigidbody;
+
+    private void Start()
+    {
+        animator = GetComponent<Animator>();
+        playerRigidbody = GetComponent<Rigidbody2D>();
+        currentState = PlayerState.idle;
+
+        // Set default animation
+        animator.SetFloat("moveX", 0);
+        animator.SetFloat("moveY", -1);
+    }
+
+    private void Update()
+    {
+        if (Input.GetButtonDown("Attack") && currentState != PlayerState.attacking)
+        {
+            StartCoroutine(AttackSequence());
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        var change = Vector3.zero;
+
+        // If the user uses a movement key, the value will change accordingly based on the axis. It can have 3 values (1,0,-1).
+        change.x = Input.GetAxisRaw("Horizontal");
+        change.y = Input.GetAxisRaw("Vertical");
+
+        // Call the function to update the animation.
+        if (currentState == PlayerState.idle || currentState == PlayerState.moving)
+        {
+            UpdateAnimationAndMove(change);
+        }
+    }
+
+    private void UpdateAnimationAndMove(Vector3 change)
+    {
+        // We check if we have a movement input, if we do we change the position of the character.
+        if (change != Vector3.zero)
+        {
+            MoveCharacter(change);
+            change.x = Mathf.Round(change.x);
+            change.y = Mathf.Round(change.y);
+            animator.SetFloat("moveX", change.x);
+            animator.SetFloat("moveY", change.y);
+            animator.SetBool("moving", true);
+            currentState = PlayerState.moving;
+        }
+        else
+        {
+            animator.SetBool("moving", false);
+            currentState = PlayerState.idle;
+        }
+    }
+
+    private IEnumerator AttackSequence()
+    {
+        currentState = PlayerState.attacking;
+        animator.SetBool("attacking", true);
+        yield return null;
+
+        animator.SetBool("attacking", false);
+        yield return new WaitForSeconds(0.32f);
+
+        currentState = PlayerState.idle;
+    }
+
+    private void MoveCharacter(Vector3 change)
+    {
+        playerRigidbody.MovePosition(
+            transform.position + change.normalized * speed * Time.deltaTime
+        );
+    }
+
+    public void OnHit(OnHitPayload payload)
+    {
+        // Nothing to do here in PlayerController
+    }
+}
+```
+```c#
+using UnityEngine;
+
+public class HealthManager : MonoBehaviour, IOnHitSubscriber
+{
+    public int maxHealth = 100;
+
+    private int currentHealth;
+
+    private void Start()
+    {
+        currentHealth = maxHealth;
+    }
+
+    public void SubtractHealth(int damage)
+    {
+        currentHealth -= damage;
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        // Perform death logic
+        Debug.Log("Player died");
+    }
+
+    public void OnHit(OnHitPayload payload)
+    {
+        SubtractHealth(payload.damage);
+    }
+}
+```
+```c#
+using UnityEngine;
+
+public class KnockbackManager : MonoBehaviour, IOnHitSubscriber
+{
+    public float knockbackAmount;
+
+    private PlayerController playerController;
+    private Rigidbody2D playerRigidbody;
+    private PlayerState currentState;
+
+    private void Start()
+    {
+        playerController = GetComponent<PlayerController>();
+        playerRigidbody = GetComponent<Rigidbody2D>();
+    }
+
+    public void OnHit(OnHitPayload payload)
+    {
+        currentState = PlayerState.staggered;
+
+        Vector3 hitDirection = transform.position - payload.position;
+        Vector2 knockbackDireciton = hitDirection.normalized;
+        playerRigidbody.AddForce(knockbackDireciton * knockbackAmount, ForceMode2D.Impulse);
+
+        StartCoroutine(StopKnockback(0.3f));
+    }
+
+    private IEnumerator StopKnockback(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+
+        playerRigidbody.velocity = Vector3.zero;
+        currentState = PlayerState.idle;
+    }
+}
+```
+### After reviewing the answer, it was a really good starting point
