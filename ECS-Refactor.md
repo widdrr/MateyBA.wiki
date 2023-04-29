@@ -24,15 +24,19 @@ Voting passed with 4 For and 1 Abstain.
 ----
 # Design
 * Decoupled components communicating through a Message/Event/Signal System.
-  * KnockbackHandler
-  * HealthManager
-  * InvulnerabilityHandler
-  * CollisionDetector
-  * ...
+  * PlayerController - Controls and Animation
+  * EnemyAI - Enemy decision making
+  * HealthManager - Taking damage properly
+  * KnockbackManager - Taking knockback properly
+  * InvulnerabilityManager - Invulnerability after getting hit
 * Message System ideas:
-  * "Direct calls" through public methods
+  * ~~"Direct calls" through public methods~~
   * Unity UI's Message System
-  * Custom Signal System using UnityEvent
+  * ~~Custom Signal System using UnityEvent~~
+
+All components implement certain MessageHandler interfaces:
+* Health, Knockback and Invulnerability all implement OnHitHandler
+* When a hurtbox detects a hitbox, it checks the tags and sends a corresponding message. 
 
 # Process
 ## We tried using AI text-generation (ChatGPT) to help the refactoring process.
