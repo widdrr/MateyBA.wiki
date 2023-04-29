@@ -34,5 +34,289 @@ Voting passed with 4 For and 1 Abstain.
   * Unity UI's Message System
   * Custom Signal System using UnityEvent
 
+# Process
+## We tried using AI text-generation (ChatGPT) to help the refactoring process.
+
+### Prompt:
+Refactor the following Unity Script into multiple components:
+```c#
+using System.Collections;
+using UnityEngine;
+
+public enum PlayerState
+{
+    idle,
+    moving,
+    attacking,
+    staggered,
+}
+
+public class PlayerController : MonoBehaviour
+{
+
+    public float speed;
+    public float knockbackAmount;
+
+    private PlayerState currentState;
+    private Rigidbody2D playerRigidbody;
+    private Vector3 change;
+    private Animator animator;
+    private HealthManager healthManager;
+    void Start()
+    {
+        animator = GetComponent<Animator>();
+        playerRigidbody = GetComponent<Rigidbody2D>();
+        healthManager = GameObject.Find("HealthContainers").GetComponent<HealthManager>();
+
+        //We want the player to face the camera by default
+        animator.SetFloat("moveX", 0);
+        animator.SetFloat("moveY", -1);
+    }
+
+    //This works better in Update than it does in FixedUpdate
+    void Update()
+    {
+        if (Input.GetButtonDown("Attack") && currentState != PlayerState.attacking)
+        {
+            StartCoroutine(AttackSequence());
+        }
+    }
+
+    void FixedUpdate()
+    {
+        change = Vector3.zero;
+        //If the user uses a movement key, the value will change accordingly based on the axis. It can have 3 values (1,0,-1).
+        change.x = Input.GetAxisRaw("Horizontal");
+        change.y = Input.GetAxisRaw("Vertical");
+
+        //Call the function to update the animation.
+        if (currentState == PlayerState.idle || currentState == PlayerState.moving)
+        {
+            UpdateAnimationAndMove();
+        }
+    }
+
+    void UpdateAnimationAndMove()
+    {
+        //We check if we have a movement input, if we do we change the position of the character.
+        if (change != Vector3.zero)
+        {
+            MoveCharacter();
+            change.x = Mathf.Round(change.x);
+            change.y = Mathf.Round(change.y);
+            
+            animator.SetFloat("moveX", change.x);
+            animator.SetFloat("moveY", change.y);
+            animator.SetBool("moving", true);
+            currentState = PlayerState.moving;
+        }
+        else
+        {
+            animator.SetBool("moving", false);
+            currentState = PlayerState.idle;
+        }
+    }
+
+    //This coroutine gets called when attacking:
+    //we set our state to attacking and begin the attack animation
+    //we wait for 1 frame, then disable the animation flag (otherwise it would infinitely repeat the first frame)
+    //we then wait 0.4s before returning to idle
+    IEnumerator AttackSequence()
+    {
+        currentState = PlayerState.attacking;
+        animator.SetBool("attacking", true);
+        yield return null;
+
+        animator.SetBool("attacking", false);
+        yield return new WaitForSeconds(0.3f);
+
+        currentState = PlayerState.idle;
+
+    }
+
+    public virtual void TakeDamage(Vector3 hitDirection, int damage = 0)
+    {
+        healthManager.SubtractHealth(damage);
+
+        currentState = PlayerState.staggered;
+
+        change = Vector3.zero;
+        Vector2 knockbackDireciton = transform.position - hitDirection;
+        playerRigidbody.AddForce(knockbackDireciton.normalized * knockbackAmount, ForceMode2D.Impulse);
+
+        StartCoroutine(StopKnockback(0.3f));
+    }
+
+    protected IEnumerator StopKnockback(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+
+        playerRigidbody.velocity = Vector3.zero;
+        currentState = PlayerState.idle;
+    }
 
 
+    //Moves the RigidBody according to the change vector
+    void MoveCharacter()
+    {
+        playerRigidbody.MovePosition(
+          transform.position + change.normalized * speed * Time.deltaTime
+            );
+    }
+}
+```
+### Answer(Multiple combined answers since prompt was too big):
+To refactor the PlayerController script into multiple components, we can identify the different responsibilities that the script is currently handling:
+
+Movement and animation of the player
+Player's health management
+Player's attacking behavior
+Player's knockback behavior
+We can extract each of these responsibilities into separate components. Here's an example implementation:
+
+PlayerMovement Component
+This component is responsible for handling the player's movement and animation.
+
+```c#
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed;
+
+    private Animator animator;
+    private Vector3 change;
+    private Rigidbody2D playerRigidbody;
+    private PlayerState currentState;
+
+    void Start()
+    {
+        animator = GetComponent<Animator>();
+        playerRigidbody = GetComponent<Rigidbody2D>();
+
+        //We want the player to face the camera by default
+        animator.SetFloat("moveX", 0);
+        animator.SetFloat("moveY", -1);
+    }
+
+    void FixedUpdate()
+    {
+        change = Vector3.zero;
+        //If the user uses a movement key, the value will change accordingly based on the axis. It can have 3 values (1,0,-1).
+        change.x = Input.GetAxisRaw("Horizontal");
+        change.y = Input.GetAxisRaw("Vertical");
+
+        //Call the function to update the animation.
+        if (currentState == PlayerState.idle || currentState == PlayerState.moving)
+        {
+            UpdateAnimationAndMove();
+        }
+    }
+
+    void UpdateAnimationAndMove()
+    {
+        //We check if we have a movement input, if we do we change the position of the character.
+        if (change != Vector3.zero)
+        {
+            MoveCharacter();
+            change.x = Mathf.Round(change.x);
+            change.y = Mathf.Round(change.y);
+            
+            animator.SetFloat("moveX", change.x);
+            animator.SetFloat("moveY", change.y);
+            animator.SetBool("moving", true);
+            currentState = PlayerState.moving;
+        }
+        else
+        {
+            animator.SetBool("moving", false);
+            currentState = PlayerState.idle;
+        }
+    }
+
+    //Moves the RigidBody according to the change vector
+    void MoveCharacter()
+    {
+        playerRigidbody.MovePosition(
+          transform.position + change.normalized * speed * Time.deltaTime
+            );
+    }
+}
+```
+PlayerHealth Component
+This component is responsible for managing the player's health.
+
+```c#
+public class PlayerHealth : MonoBehaviour
+{
+    private HealthManager healthManager;
+
+    void Start()
+    {
+        healthManager = GameObject.Find("HealthContainers").GetComponent<HealthManager>();
+    }
+
+    public virtual void TakeDamage(Vector3 hitDirection, int damage = 0)
+    {
+        healthManager.SubtractHealth(damage);
+
+        PlayerMovement playerMovement = GetComponent<PlayerMovement>();
+        playerMovement.currentState = PlayerState.staggered;
+
+        Vector2 knockbackDireciton = transform.position - hitDirection;
+        Rigidbody2D playerRigidbody = GetComponent<Rigidbody2D>();
+        playerRigidbody.AddForce(knockbackDireciton.normalized * playerMovement.knockbackAmount, ForceMode2D.Impulse);
+
+        StartCoroutine(StopKnockback(playerMovement, 0.3f));
+    }
+
+    protected IEnumerator StopKnockback(PlayerMovement playerMovement, float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+
+        Rigidbody2D playerRigidbody = GetComponent<Rigidbody2D>();
+        playerRigidbody.velocity = Vector3.zero;
+        playerMovement.currentState = PlayerState.idle;
+    }
+}
+```
+PlayerAttack Component
+This component is responsible for handling the player's attacking behavior.
+
+```c#
+using System.Collections;
+using UnityEngine;
+
+public class PlayerAttack : MonoBehaviour
+{
+    private Animator animator;
+    private PlayerController playerController;
+    private PlayerState currentState;
+
+    void Start()
+    {
+        animator = GetComponent<Animator>();
+        playerController = GetComponent<PlayerController>();
+        currentState = PlayerState.idle;
+    }
+
+    void Update()
+    {
+        if (Input.GetButtonDown("Attack") && currentState != PlayerState.attacking)
+        {
+            StartCoroutine(AttackSequence());
+        }
+    }
+
+    IEnumerator AttackSequence()
+    {
+        currentState = PlayerState.attacking;
+        animator.SetBool("attacking", true);
+        yield return null;
+
+        animator.SetBool("attacking", false);
+        yield return new WaitForSeconds(0.3f);
+
+        currentState = PlayerState.idle;
+    }
+}
+```
+### Since the answer aligned with our design, we chose it as a starting point.
