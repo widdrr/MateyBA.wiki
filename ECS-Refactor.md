@@ -35,16 +35,21 @@ Voting passed with 4 For and 1 Abstain.
   * ~~Custom Signal System using UnityEvent~~
 
 All components implement certain MessageHandler interfaces:
-* Health, Knockback and Invulnerability all implement OnHitHandler
-* When a hurtbox detects a hitbox, it checks the tags and sends a corresponding message. 
+* Health, Knockback and Invulnerability all implement IOnHitSubscriber
+* When a hurtbox detects a hitbox, it checks the tags and sends a corresponding message to the target. 
 
 # Process
 ## We tried using AI text-generation (ChatGPT) to help the refactoring process.
 
 ### Prompt:
-Refactor the following Unity Script into multiple components:
+I have the following Unity script:
 ```c#
 using System.Collections;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Threading;
 using UnityEngine;
 
 public enum PlayerState
@@ -108,7 +113,6 @@ public class PlayerController : MonoBehaviour
             MoveCharacter();
             change.x = Mathf.Round(change.x);
             change.y = Mathf.Round(change.y);
-            
             animator.SetFloat("moveX", change.x);
             animator.SetFloat("moveY", change.y);
             animator.SetBool("moving", true);
@@ -132,7 +136,7 @@ public class PlayerController : MonoBehaviour
         yield return null;
 
         animator.SetBool("attacking", false);
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitForSeconds(0.32f);
 
         currentState = PlayerState.idle;
 
@@ -169,211 +173,27 @@ public class PlayerController : MonoBehaviour
     }
 }
 ```
-### Answer(Multiple combined answers since prompt was too big):
-To refactor the PlayerController script into multiple components, we can identify the different responsibilities that the script is currently handling:
 
-* Movement and animation of the player
-* Player's health management
-* Player's attacking behavior
-* Player's knockback behavior
-
-We can extract each of these responsibilities into separate components. Here's an example implementation:
-
-PlayerMovement Component
+Refactor it into the following components:
+  * PlayerController - Controls and Animation
+  * HealthManager - Taking damage properly
+  * KnockbackManager - Taking knockback properly
+The components should not communicate to each other.
 
 
-This component is responsible for handling the player's movement and animation.
-
+All components should implement IOnHitSubscriber:
 ```c#
-public class PlayerMovement : MonoBehaviour
-{
-    public float speed;
-
-    private Animator animator;
-    private Vector3 change;
-    private Rigidbody2D playerRigidbody;
-    private PlayerState currentState;
-
-    void Start()
-    {
-        animator = GetComponent<Animator>();
-        playerRigidbody = GetComponent<Rigidbody2D>();
-
-        //We want the player to face the camera by default
-        animator.SetFloat("moveX", 0);
-        animator.SetFloat("moveY", -1);
-    }
-
-    void FixedUpdate()
-    {
-        change = Vector3.zero;
-        //If the user uses a movement key, the value will change accordingly based on the axis. It can have 3 values (1,0,-1).
-        change.x = Input.GetAxisRaw("Horizontal");
-        change.y = Input.GetAxisRaw("Vertical");
-
-        //Call the function to update the animation.
-        if (currentState == PlayerState.idle || currentState == PlayerState.moving)
-        {
-            UpdateAnimationAndMove();
-        }
-    }
-
-    void UpdateAnimationAndMove()
-    {
-        //We check if we have a movement input, if we do we change the position of the character.
-        if (change != Vector3.zero)
-        {
-            MoveCharacter();
-            change.x = Mathf.Round(change.x);
-            change.y = Mathf.Round(change.y);
-            
-            animator.SetFloat("moveX", change.x);
-            animator.SetFloat("moveY", change.y);
-            animator.SetBool("moving", true);
-            currentState = PlayerState.moving;
-        }
-        else
-        {
-            animator.SetBool("moving", false);
-            currentState = PlayerState.idle;
-        }
-    }
-
-    //Moves the RigidBody according to the change vector
-    void MoveCharacter()
-    {
-        playerRigidbody.MovePosition(
-          transform.position + change.normalized * speed * Time.deltaTime
-            );
-    }
-}
-```
-PlayerHealth Component
-
-
-This component is responsible for managing the player's health.
-
-```c#
-public class PlayerHealth : MonoBehaviour
-{
-    private HealthManager healthManager;
-
-    void Start()
-    {
-        healthManager = GameObject.Find("HealthContainers").GetComponent<HealthManager>();
-    }
-
-    public virtual void TakeDamage(Vector3 hitDirection, int damage = 0)
-    {
-        healthManager.SubtractHealth(damage);
-
-        PlayerMovement playerMovement = GetComponent<PlayerMovement>();
-        playerMovement.currentState = PlayerState.staggered;
-
-        Vector2 knockbackDireciton = transform.position - hitDirection;
-        Rigidbody2D playerRigidbody = GetComponent<Rigidbody2D>();
-        playerRigidbody.AddForce(knockbackDireciton.normalized * playerMovement.knockbackAmount, ForceMode2D.Impulse);
-
-        StartCoroutine(StopKnockback(playerMovement, 0.3f));
-    }
-
-    protected IEnumerator StopKnockback(PlayerMovement playerMovement, float seconds)
-    {
-        yield return new WaitForSeconds(seconds);
-
-        Rigidbody2D playerRigidbody = GetComponent<Rigidbody2D>();
-        playerRigidbody.velocity = Vector3.zero;
-        playerMovement.currentState = PlayerState.idle;
-    }
-}
-```
-PlayerAttack Component
-
-
-This component is responsible for handling the player's attacking behavior.
-
-```c#
-using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class PlayerAttack : MonoBehaviour
+public interface IOnHitSubscriber : IEventSystemHandler
 {
-    private Animator animator;
-    private PlayerController playerController;
-    private PlayerState currentState;
+    void OnHit(OnHitPayload payload);
+}
 
-    void Start()
-    {
-        animator = GetComponent<Animator>();
-        playerController = GetComponent<PlayerController>();
-        currentState = PlayerState.idle;
-    }
-
-    void Update()
-    {
-        if (Input.GetButtonDown("Attack") && currentState != PlayerState.attacking)
-        {
-            StartCoroutine(AttackSequence());
-        }
-    }
-
-    IEnumerator AttackSequence()
-    {
-        currentState = PlayerState.attacking;
-        animator.SetBool("attacking", true);
-        yield return null;
-
-        animator.SetBool("attacking", false);
-        yield return new WaitForSeconds(0.3f);
-
-        currentState = PlayerState.idle;
-    }
+public class OnHitPayload
+{
+    public int damage;
+    public Vector3 position;
 }
 ```
-
-```c#
-using System.Collections;
-using UnityEngine;
-
-public class Knockback : MonoBehaviour
-{
-    public float knockbackAmount = 10f;
-
-    private PlayerController playerController;
-    private Rigidbody2D playerRigidbody;
-    private PlayerState currentState;
-
-    void Start()
-    {
-        playerController = GetComponent<PlayerController>();
-        playerRigidbody = GetComponent<Rigidbody2D>();
-        currentState = PlayerState.idle;
-    }
-
-    public void ApplyKnockback(Vector3 hitDirection)
-    {
-        currentState = PlayerState.staggered;
-
-        // Disable the PlayerController to stop movement
-        playerController.enabled = false;
-
-        Vector2 knockbackDirection = transform.position - hitDirection;
-        playerRigidbody.AddForce(knockbackDirection.normalized * knockbackAmount, ForceMode2D.Impulse);
-
-        StartCoroutine(StopKnockback(0.3f));
-    }
-
-    IEnumerator StopKnockback(float seconds)
-    {
-        yield return new WaitForSeconds(seconds);
-
-        playerRigidbody.velocity = Vector3.zero;
-
-        // Re-enable the PlayerController
-        playerController.enabled = true;
-
-        currentState = PlayerState.idle;
-    }
-}
-```
-### Since the answer aligned with our design, we chose it as a starting point.
