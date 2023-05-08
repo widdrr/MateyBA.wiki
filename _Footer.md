@@ -1,1 +1,0 @@
-nikamanoukian - [Main Menu Background](https://www.deviantart.com/nikamanoukian/art/Cyberpunk-City-pt-2-883902356)
