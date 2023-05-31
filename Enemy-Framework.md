@@ -19,9 +19,8 @@ The Enemy Loop:
 
 Hit detection is built following the ECS paradigm. There are 3 main components:
 * Hitbox - identifies the type of Hitbox(Player,Enemy,etc)
+  * Putting the Hitbox component on a RigidBody registers all Colliders associated to be Hitboxes.
 * Hurtbox - has a list of accepted Hitboxes, checks for collisions and sends messages to OnHitSubscribers
+  * Same thing applies for Hurtboxes; a Collider can be both a Hurtbox and a Hitbox.
 * OnHitSubscribers - when receiving a message, does something(subtracting health, applying knockback, etc)
-
-Putting the Hitbox component on a RigidBody registers all Colliders associated to be Hitboxes.
-Same thing applies for Hurtboxes; a Collider can be both a Hurtbox and a Hitbox.
-OnHitSubscribers are components implementing the IOnHitSubscriber interface and overriding the OnHit() method.
+  * OnHitSubscribers are components implementing the IOnHitSubscriber interface and overriding the OnHit() method.
