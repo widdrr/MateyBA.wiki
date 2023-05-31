@@ -12,7 +12,6 @@
 | Bosses | As a player, I want to fight strong special enemies called bosses. | [Bosses](https://github.com/widdrr/MateyBA/issues/17) |
 | Combat | As a player, I want to be able to use two weapons at once. | [Two Weapon Slots](https://github.com/widdrr/MateyBA/issues/29) |
 | Items | As a player, I want to equip items in two different slots. | [Equipable Items](https://github.com/widdrr/MateyBA/issues/24) |
-| Items | As a player, I want to gain new abilities and upgrades. | [Permanent Items](https://github.com/widdrr/MateyBA/issues/25) |
 | Items | As a player, I want to use consumable items. | [Consumables](https://github.com/widdrr/MateyBA/issues/23) |
 | Combat | As a player, I want to be rewarded for slaying enemies. | [Enemy Rewards](https://github.com/widdrr/MateyBA/issues/30) |
 | Interface | As a player, I want to open my inventory and manage my items. | [Inventory Menu](https://github.com/widdrr/MateyBA/issues/36) |
@@ -29,6 +28,7 @@
 # Extra Backlog
 | Epic | Story | Issue |
 |------|-------|-------|
+| Items | As a player, I want to gain new abilities and upgrades. | [Permanent Items](https://github.com/widdrr/MateyBA/issues/25) |
 | Puzzles | As a player, I want to solve puzzles involving different mechanics. | [Puzzle Mechanics](https://github.com/widdrr/MateyBA/issues/11) |
 | Puzzles | As a player, I want to be rewarded for solving optional puzzles. | [Puzzle Rewards](https://github.com/widdrr/MateyBA/issues/22) |
 | Exploration | As a player, I want a map that shows my location and places I explored. | [Map](https://github.com/widdrr/MateyBA/issues/7) |
