@@ -47,6 +47,7 @@
 ## Enemy tests
 WIP
 
+## [AI-generated tests comparison](AI‐generated-Tests-Report)
 
 # Links
 ### [Presentation](123)
