@@ -45,7 +45,11 @@
   * Player can pick up free reusable item multiple times -> same as above but for the reusable case
 
 ## Enemy tests
-WIP
+* The enemy and combat system is fairly complex and hard to test automatically
+* In this test suite, we check the following:
+  * Player does not deal contact damage to enemies
+  * Enemies do not collide with each other
+* This suite is an example of a Cartesian Product of Parameters, as we test each possible Player-Enemy and Enemy-Enemy pair.
 
 ## [AI-generated tests comparison](AI‐generated-Tests-Report)
 
