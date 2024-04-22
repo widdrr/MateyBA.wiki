@@ -3,8 +3,8 @@ We tried using ChatGPT and BingAI to create a new version of our original tests 
 ## Prompt logic
 
 At first, we provided them with the explained tasks, helpful mentions, an example of a test created by us, and the scripts needed to be utilized in tests. However, this approach wasn't successful since the majority of data made the AI less precise and it still attempted to use nonexistent methods.
-
-`
+### Prompt:
+```
 I want you to write Unit tests for my Unity C# code. 
 
 I want you to only reply with an unique code block and nothing else.
@@ -127,4 +127,4 @@ public static class TestHelpers
 
 } 
 
-> `
+> ```
