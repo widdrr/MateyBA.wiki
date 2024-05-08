@@ -60,7 +60,7 @@
   * Player position
   * Coins
   * Potions
-* This test suite is an example of *Random Testing*, because we used random number generation for the save point position and coin and potion quantity.
+* This test suite is an example of **Random Testing**, because we used random number generation for the save point position and coin and potion quantity.
 
 
 
