@@ -1,4 +1,28 @@
-We tried using ChatGPT and BingAI to create a new version of our original tests and to compare between them, but the complexity of the environment posed a huge problem, and they couldn't provide a functional test for our game.
+We tried using ChatGPT and Microsoft Copilot to create a new version of our original tests and to compare between them, but the complexity of the environment posed a huge problem, and they couldn't provide a functional test for our game.
+
+## Video games testing
+
+I asked Microsoft Copilot what types of techniques can be used for testing features in a video game, and its response was as follows:
+
+```
+There are several types of testing techniques that can be used for testing features in a video game:
+
+1. Combinatorial Testing: This technique focuses on testing all possible combinations of input values for a given feature or function. It's particularly useful for game testing as it can help to identify bugs or issues that may only occur under specific combinations of circumstances.
+
+2. Clean Room Testing: This is a software development methodology that emphasizes defect prevention rather than defect detection¹. In the context of game testing, cleanroom testing involves a structured process of creating test cases based on formal specifications.
+
+3. Regression Testing: This cycle is applied after major code updates to make sure that the update has not adversely affected existing functionality. The goal is to make sure that the code still works.
+
+4. Functional Testing: This activity aims to determine whether a game is working according to specifications and identify any bugs or issues that could negatively impact the player experience.
+
+5. Interoperability Game Testing: Used to test how a game interacts with other applications. Testers look for any compatibility issues, including feature inaccessibility, poor performance, and delays in communication.
+
+6. Black-box Testing: The tester has little to no prior knowledge about the game and tests various aspects of it from the perspective of a user.
+
+7. White-box Testing: This approach is very precise, and meant to foster functional improvements to a game that may not even be noticeable to the average player.
+
+Each of these testing techniques has its own benefits and challenges, and they are often used in combination to ensure comprehensive coverage and high-quality results. It's important to choose the right testing techniques based on the specific requirements and constraints of the game being tested.
+```
 
 ## Prompt logic
 
