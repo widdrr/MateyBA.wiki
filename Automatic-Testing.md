@@ -53,6 +53,13 @@
 
 ## [AI-generated tests comparison](AI‐generated-Tests-Report)
 
+## Save Manager Tests
+* The game provides the functionality to save the current game stat at special designated locations called *Save Points*
+* In order to test the save functionality, we would save, load and check if the state is the same as before the save: we tested position, coins and potions.
+* This test suite is an example of *Random Testing*, because we used random number generation for the save point position and coin and potion quantity.
+
+
+
 # Links
 ### [Presentation](123)
 ### [Demo Video](123)
