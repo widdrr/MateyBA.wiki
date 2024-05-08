@@ -392,7 +392,7 @@ public class SaveManager : ScriptableObject
 
 ### Result 1:
 
-The AI focused too much on the other example of script and couldn't create  any functional test.
+The AI got too caught up in the other script example and failed to produce any working tests.
 
 ```
 using NUnit.Framework;
@@ -526,7 +526,7 @@ public class PickupTests : InputTestFixture
 
 ### Prompt 2:
 
-The most succesfull attempt was when I gave him only the helper class and the methods needed to be used from other classes( ChatGPT tended to call unexistented methods , but Microsoft Copilot did a nicer job, but still couldn't say it was functional ).
+The most successful attempt occurred when I provided only the helper class and the requisite methods to be utilized from other classes. While ChatGPT tended to invoke non-existent methods, Microsoft Copilot demonstrated better performance, albeit still falling short of functional adequacy.
 
 ```
 I want you to write Unit tests for my Unity C# code. 
