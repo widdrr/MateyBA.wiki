@@ -42,6 +42,53 @@ The `[UnityTest]` attribute is a special unit test for Unity that allows for the
 So, this test suite is a good example of how unit testing can be applied in a game development context to ensure that individual game components function as expected under different conditions.
 ```
 
+Afterward, I asked ChatGPT to rewrite the scripts using a different technique, and it opted for regression testing, presenting two new tests which us overlooked that are nearly satisfactory.
+
+```
+    [UnityTest]
+    public IEnumerator Coins_Should_Not_Be_Negative_After_Purchasing()
+    {
+        // Ensure coins do not become negative after purchasing an item
+        var player = TestHelpers.GetPlayer();
+        var item = TestHelpers.InstantiatePrefab<HealthUpgrade>("BoabaCuBani", new Vector3(2, 2, 0));
+        _inventory.coins = 0;
+
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+
+        player.transform.position = new Vector3(2, 2, 0);
+
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+
+        Assert.IsTrue(_inventory.coins >= 0);
+    }
+
+    [UnityTest]
+    public IEnumerator Player_Health_Should_Not_Exceed_Max_After_Picking_Up_Item()
+    {
+        // Ensure player health does not exceed max after picking up an item
+        var player = TestHelpers.GetPlayer();
+        var playerHealth = player.GetComponent<HealthManager>();
+        var item = TestHelpers.InstantiatePrefab<HealthUpgrade>("Boaba", new Vector3(2, 2, 0));
+        var maxHealth = playerHealth.maxHealth;
+
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+
+        player.transform.position = new Vector3(2, 2, 0);
+
+        yield return new WaitForFixedUpdate();
+        yield return new WaitForFixedUpdate();
+
+        Assert.IsTrue(playerHealth.maxHealth <= maxHealth);
+    }
+
+```
+![First test](https://github.com/widdrr/MateyBA/assets/95485582/12e65334-011c-4afc-8a8b-dfbef3c095a7)
+
+![Second test](https://github.com/widdrr/MateyBA/assets/95485582/7419c3b0-0f62-4520-bd28-b4dee756e888)
+
 ## Prompt logic
 
 At first, we provided them with the explained tasks, helpful mentions, an example of a test created by us, and the scripts needed to be utilized in tests. However, this approach wasn't successful since the majority of data made the AI less precise and it still attempted to use nonexistent methods.
