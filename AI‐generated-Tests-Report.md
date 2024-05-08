@@ -654,7 +654,9 @@ public static class TestHelpers
 
 ### Result 2:
 
-![Test Runnes](https://drive.google.com/file/d/1EhlQ1ZXevwXtPP8-oJe7kJCBv0liNsyL/view?usp=drive_link)
+As can be seen in the following image, two tests worked, but it was purely a coincidence.
+
+![Tests run](https://github.com/widdrr/MateyBA/assets/95485582/ca0cfc53-e51e-45ed-baa2-6b2c2e1aa98a)
 
 ```
 using NUnit.Framework;
