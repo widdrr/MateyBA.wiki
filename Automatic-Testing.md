@@ -1,7 +1,7 @@
 # Tools
-* In order to write and run our tests, we used [Unity Test Framework](https://docs.unity3d.com/Packages/com.unity.test-framework@1.1/manual/index.html), the only testing framework/tool we could find for Unity.
+* In order to write and run our tests, we used Unity Test Framework[1], the only testing framework/tool we could find for Unity.
 
-* For code coverage statistics we used the [Code Coverage](https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@1.1/manual/index.html) package.
+* For code coverage statistics we used the Code Coverage[2](https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@1.1/manual/index.html) package.
 
 # Test suites and techniques
 
@@ -57,3 +57,7 @@
 ### [Presentation](123)
 ### [Demo Video](123)
 ### [Test Suite Video](123)
+
+# References
+1. [Unity Testing Framework](https://docs.unity3d.com/Packages/com.unity.test-framework@1.1/manual/index.html) _(accessed 21/04/2024)_
+2. [Code Coverage](https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@1.1/manual/index.html) _(accessed 21/04/2024)_
