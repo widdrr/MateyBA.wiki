@@ -55,7 +55,11 @@
 
 ## Save Manager Tests
 * The game provides functionality to save the current game state at special designated locations called *Save Points*
-* In order to test the save functionality, we would save, load and check if the state is the same as before the save: we tested position, coins and potions.
+* In order to test the save functionality, we would save, load and check if the state is the same as before the save.
+* The aspects of the game state tested were:
+  * Player position
+  * Coins
+  * Potions
 * This test suite is an example of *Random Testing*, because we used random number generation for the save point position and coin and potion quantity.
 
 
