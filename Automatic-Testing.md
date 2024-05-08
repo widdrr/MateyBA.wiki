@@ -1,7 +1,7 @@
 # Tools
 * In order to write and run our tests, we used Unity Test Framework[1], the only testing framework/tool we could find for Unity.
 
-* For code coverage statistics we used the Code Coverage[2](https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@1.1/manual/index.html) package.
+* For code coverage statistics we used the Code Coverage[2] package.
 
 # Test suites and techniques
 
