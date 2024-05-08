@@ -9,7 +9,7 @@ There are several types of testing techniques that can be used for testing featu
 
 1. Combinatorial Testing: This technique focuses on testing all possible combinations of input values for a given feature or function. It's particularly useful for game testing as it can help to identify bugs or issues that may only occur under specific combinations of circumstances.
 
-2. Clean Room Testing: This is a software development methodology that emphasizes defect prevention rather than defect detection¹. In the context of game testing, cleanroom testing involves a structured process of creating test cases based on formal specifications.
+2. Clean Room Testing: This is a software development methodology that emphasizes defect prevention rather than defect detection. In the context of game testing, cleanroom testing involves a structured process of creating test cases based on formal specifications.
 
 3. Regression Testing: This cycle is applied after major code updates to make sure that the update has not adversely affected existing functionality. The goal is to make sure that the code still works.
 
@@ -22,6 +22,24 @@ There are several types of testing techniques that can be used for testing featu
 7. White-box Testing: This approach is very precise, and meant to foster functional improvements to a game that may not even be noticeable to the average player.
 
 Each of these testing techniques has its own benefits and challenges, and they are often used in combination to ensure comprehensive coverage and high-quality results. It's important to choose the right testing techniques based on the specific requirements and constraints of the game being tested.
+```
+
+As we can see, it didn't mention anything about unit testing or structural testing, both of which are good techniques that we employ. However, when I gave it one of our scripts, it classified it as follows:
+
+```
+The test suite you've provided is an example of Unit Testing. 
+
+Unit testing is a software testing method where individual units of source code, sets of one or more computer program modules together with associated control data, usage procedures, and operating procedures, are tested to determine whether they are fit for use.
+
+In this case, the tests are designed to verify the behavior of individual methods in the `Inventory` and `SaveManager` classes under different conditions (e.g., picking up a free item, purchasing an item when having enough coins, not being able to purchase an item when not having enough coins). The tests are isolated from dependencies by using a testing environment scene and mock objects.
+
+The `[SetUp]` and `[TearDown]` attributes indicate that certain methods are run before and after each test to set up and then clean up the test environment. This is a common practice in unit testing and helps to ensure that tests do not affect each other.
+
+The `[OneTimeSetUp]` attribute is used for setting up variables or states that are common to all tests and do not need to be reset before each test.
+
+The `[UnityTest]` attribute is a special unit test for Unity that allows for the use of coroutines, which can yield execution back to Unity to allow frame rendering or other engine-level operations before continuing.
+
+So, this test suite is a good example of how unit testing can be applied in a game development context to ensure that individual game components function as expected under different conditions.
 ```
 
 ## Prompt logic
