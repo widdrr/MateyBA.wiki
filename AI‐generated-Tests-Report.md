@@ -24,7 +24,7 @@ There are several types of testing techniques that can be used for testing featu
 Each of these testing techniques has its own benefits and challenges, and they are often used in combination to ensure comprehensive coverage and high-quality results. It's important to choose the right testing techniques based on the specific requirements and constraints of the game being tested.
 ```
 
-As we can see, it didn't mention anything about unit testing or structural testing, both of which are good techniques that we employ. However, when I gave it one of our scripts, it classified it as follows:
+As we can see, it didn't mention anything about structural testing, which is a good technique that we employ. However, when I gave it one of our scripts, it classified it as follows:
 
 ```
 The test suite you've provided is an example of Unit Testing. 
@@ -42,7 +42,7 @@ The `[UnityTest]` attribute is a special unit test for Unity that allows for the
 So, this test suite is a good example of how unit testing can be applied in a game development context to ensure that individual game components function as expected under different conditions.
 ```
 
-Afterward, I asked ChatGPT to rewrite the scripts using a different technique, and it opted for regression testing, presenting two new tests which us overlooked that are nearly satisfactory.
+Afterward, I asked ChatGPT to rewrite the scripts using a different technique, and it opted for regression testing, presenting two new tests which we overlooked that are nearly satisfactory.
 
 ```
     [UnityTest]
